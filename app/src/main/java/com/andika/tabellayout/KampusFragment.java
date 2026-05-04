@@ -81,11 +81,13 @@ public class KampusFragment extends Fragment {
 
         WebSettings webSettings = _webView.getSettings();
         webSettings.setJavaScriptEnabled(true);
+        _webView.setWebChromeClient(new android.webkit.WebChromeClient());
 
+        webSettings.setDomStorageEnabled(true);
         _webView.setWebViewClient(new WebViewClient());
         _webView.addJavascriptInterface(new WebAppInterface(), "Android");
 
-        _webView.loadUrl("https://stmikpontianak.ac.id/moodle");
+        _webView.loadUrl("https://stmikpontianak.cloud/011100862/angular011100862");
 
         return view;
     }
